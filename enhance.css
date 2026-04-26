@@ -1,0 +1,289 @@
+/* ═══════════════════════════════════════
+   HERO PORTRAIT — cropped circular avatar
+   with cosmic glow & orbiting accents
+═══════════════════════════════════════ */
+.hero-portrait {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  animation: portraitFloat 6s ease-in-out infinite;
+}
+
+@keyframes portraitFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* Hide custom cursor dot */
+#cursor-dot { display: none !important; }
+
+/* Glow halo behind frame */
+.hero-portrait-glow {
+  position: absolute;
+  inset: -28px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.65), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.55), transparent 65%);
+  filter: blur(28px);
+  opacity: 0.9;
+  z-index: 0;
+  animation: portraitGlow 5s ease-in-out infinite alternate;
+}
+@keyframes portraitGlow {
+  0%   { opacity: 0.6; transform: scale(0.96); }
+  100% { opacity: 1;   transform: scale(1.06); }
+}
+
+/* Conic gradient ring behind the frame (the "beautiful" border) */
+.hero-portrait::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #00d4ff 0deg,
+    #8b5cf6 110deg,
+    #00d4ff 220deg,
+    #8b5cf6 330deg,
+    #00d4ff 360deg
+  );
+  z-index: 1;
+  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.55))
+          drop-shadow(0 0 18px rgba(139, 92, 246, 0.4));
+  animation: portraitRingSpin 12s linear infinite;
+}
+@keyframes portraitRingSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Frame holding the cropped image */
+.hero-portrait-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 2;
+  background: #05060d;
+  box-shadow:
+    inset 0 0 0 2px rgba(5, 6, 13, 1),
+    inset 0 0 0 3px rgba(0, 212, 255, 0.6),
+    0 0 30px rgba(0, 212, 255, 0.35),
+    0 0 60px rgba(139, 92, 246, 0.25),
+    0 12px 40px rgba(0, 0, 0, 0.55);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.hero-portrait-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.18),
+    transparent 45%
+  );
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: overlay;
+}
+.hero-portrait:hover .hero-portrait-frame {
+  transform: scale(1.04);
+  box-shadow:
+    inset 0 0 0 2px rgba(5, 6, 13, 1),
+    inset 0 0 0 3px rgba(0, 212, 255, 0.85),
+    0 0 45px rgba(0, 212, 255, 0.55),
+    0 0 90px rgba(139, 92, 246, 0.4),
+    0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* The actual photo — cropped to face */
+.hero-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Center on the face from the podium photo */
+  object-position: 48% 55%;
+  transform: scale(1.4);
+  transform-origin: 48% 55%;
+  filter: contrast(1.12) saturate(1.1) brightness(1.06);
+  transition: transform .6s ease, filter .6s ease;
+}
+.hero-portrait:hover .hero-portrait-img {
+  transform: scale(1.46);
+  filter: contrast(1.16) saturate(1.15) brightness(1.1);
+}
+
+/* Subtle scanline overlay (sci-fi vibe) */
+.hero-portrait-scan {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(0, 212, 255, 0.05) 0px,
+    rgba(0, 212, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
+
+/* Bottom vignette so the avatar fades naturally into the dark hero */
+.hero-portrait-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(circle at 50% 105%, rgba(2, 2, 8, 0.85), transparent 55%),
+    radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.08), transparent 50%);
+}
+
+/* Status tag below portrait */
+.hero-portrait-tag {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  color: rgba(0, 212, 255, 0.85);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.15);
+  white-space: nowrap;
+  z-index: 4;
+}
+.hero-portrait-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80, 0 0 14px rgba(74, 222, 128, 0.7);
+  animation: portraitPulse 1.6s ease-in-out infinite;
+}
+@keyframes portraitPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(1.4); }
+}
+
+/* Tighter spacing between portrait + accent line */
+#hero .hero-content .accent-line {
+  margin-top: 18px;
+}
+
+/* Responsive sizing */
+@media (max-width: 640px) {
+  .hero-portrait {
+    width: 170px;
+    height: 170px;
+    margin-bottom: 38px;
+  }
+  .hero-portrait-tag {
+    font-size: 0.5rem;
+    padding: 4px 10px;
+    bottom: -26px;
+  }
+}
+
+/* ═══════════════════════════════════════
+   THANK YOU CARD — gentle pulse
+═══════════════════════════════════════ */
+.contact-item.thank-you {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.10),
+    rgba(0, 212, 255, 0.08)
+  );
+  border-color: rgba(139, 92, 246, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+.contact-item.thank-you::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 0% 50%,
+    rgba(139, 92, 246, 0.18),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+.contact-item.thank-you .contact-label {
+  color: var(--purple);
+}
+
+/* ═══════════════════════════════════════
+   PROJECT CARDS — slight lift polish
+═══════════════════════════════════════ */
+.proj-card {
+  transition:
+    opacity .9s ease,
+    transform .35s cubic-bezier(.2,.7,.2,1),
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+.proj-card:hover {
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(0, 212, 255, 0.15);
+}
+
+/* Smoother section title underline accent */
+.section-title {
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+.section-title.purple::after {
+  background: linear-gradient(90deg, transparent, var(--purple), var(--cyan), transparent);
+}
+
+/* Reduce motion for users who request it */
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait,
+  .hero-portrait::before,
+  .hero-portrait-glow,
+  .hero-portrait-dot {
+    animation: none !important;
+  }
+}
+
+/* ── MOBILE PERFORMANCE OVERRIDE ── */
+@media (hover: none) and (pointer: coarse) {
+  .hero-portrait-frame { backdrop-filter: none; }
+  .hero-portrait-img { filter: contrast(1.05) saturate(1.05); transition: none; }
+  .hero-portrait:hover .hero-portrait-img { transform: scale(1.4); }
+  .proj-card { transition: opacity .5s ease; }
+  .proj-card:hover { box-shadow: none; }
+}

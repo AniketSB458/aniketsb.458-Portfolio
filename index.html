@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+  <meta name="theme-color" content="#020208" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Aniket S Bandgar — Portfolio</title>
+  <meta name="description" content="Portfolio of Aniket S Bandgar — Computer Science Engineering student building Android apps, AI/ML systems and web experiences." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2300d4ff'/><text y='.9em' font-size='60' x='20'>AB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&display=swap&font_display=swap">
+  <!-- Preload critical assets -->
+  <link rel="preload" href="aniket.jpeg" as="image" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="enhance.css" />
+</head>
+<body>
+
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Custom cursor (hidden via CSS, kept for script compatibility) -->
+  <div id="cursor-dot"></div>
+
+  <!-- Starfield canvas -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Cosmic background canvas -->
+  <canvas id="cosmic-bg"></canvas>
+
+  <!-- Planets container -->
+  <div id="planets" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo" id="nav-logo">ASB</a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about" data-section="about">About</a></li>
+      <li><a href="#skills" data-section="skills">Skills</a></li>
+      <li><a href="#projects" data-section="projects">Projects</a></li>
+      <li><a href="#experience" data-section="experience">Experience</a></li>
+      <li><a href="#education" data-section="education">Education</a></li>
+      <li><a href="#contact" data-section="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <!-- Orbital rings -->
+    <div class="orbital-rings" id="orbital-rings">
+      <div class="core-pulse"></div>
+    </div>
+
+    <div class="hero-content fade-up">
+      <!-- ENHANCED: Hero portrait with cosmic glow -->
+      <div class="hero-portrait" aria-hidden="false">
+        <div class="hero-portrait-glow"></div>
+        <div class="hero-portrait-frame">
+          <img src="aniket.jpeg" alt="Aniket S Bandgar" class="hero-portrait-img" loading="eager" decoding="async" fetchpriority="high" />
+          <div class="hero-portrait-scan"></div>
+          <div class="hero-portrait-grid"></div>
+        </div>
+        <div class="hero-portrait-tag">
+          <span class="hero-portrait-dot"></span>
+           • OPEN TO WORK •
+        </div>
+      </div>
+
+      <div class="accent-line">
+        <div class="accent-bar"></div>
+        <span class="accent-text">Computer Science Engineer</span>
+        <div class="accent-bar"></div>
+      </div>
+      <h1 class="hero-name">
+        <span id="typed-text"></span><span class="cursor-blink"></span>
+      </h1>
+      <p class="hero-sub">Student &nbsp;|&nbsp; Lifelong Learner</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })">
+          <span class="btn-fill"></span>View Projects
+        </button>
+        <button class="btn btn-secondary" onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })">
+          <span class="btn-fill"></span>Initiate Contact
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title cyan fade-up">ABOUT ME</h2>
+      <p class="section-sub fade-up">System_Overview🔎</p>
+      <div class="about-grid fade-up">
+        <div class="about-left">
+          <p>I am <strong class="text-cyan">Aniket S Bandgar</strong>, navigating systems beyond the surface.</p>
+          <p>Focused on AI, code, and the architecture of intelligence.</p>
+          <p>I don't just write code-I engineer outcomes.</p>
+          <p>Relentless in learning. Precise in execution.</p>
+          <p>Breaking limits. Building in silence.</p>
+          <p>Always evolving.</p>
+
+          <div class="stat-grid">
+            <div class="stat"><div class="stat-num">5+</div><div class="stat-lbl">Projects</div></div>
+            <div class="stat"><div class="stat-num">2</div><div class="stat-lbl">Internships</div></div>
+            <div class="stat"><div class="stat-num">9.61</div><div class="stat-lbl">CGPA</div></div>
+            <div class="stat"><div class="stat-num">90.33%</div><div class="stat-lbl">Diploma</div></div>
+          </div>
+        </div>
+        <div class="about-right">
+          <div class="glass-card about-card">
+            <p class="about-log-label">INTERESTS🎯</p>
+
+            <p class="about-log-text">
+              I operate where code meets intelligence.
+              Android systems. AI models. Scalable architectures.
+              No filler-only execution.
+              I build, break, and rebuild until it's sharp.
+              Precision over hype. Evolution over comfort.
+            </p>
+
+            <div class="about-interests">
+              <p class="about-interests-label">CORE🚀</p>
+              <div class="tag-row">
+                <span class="tag tag-cyan">Android Dev</span>
+                <span class="tag tag-cyan">Web Dev</span>
+                <span class="tag tag-cyan">AI &amp; ML</span>
+                <span class="tag tag-purple">Python</span>
+                <span class="tag tag-cyan">Fronted &amp; Backend</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SKILLS ══ -->
+  <section id="skills" class="section-alt">
+    <div class="container">
+      <h2 class="section-title purple fade-up">Skill Matrix</h2>
+      <p class="section-sub fade-up">Neural_Pathways💼</p>
+      <div class="skills-grid fade-up" id="skills-grid"></div>
+    </div>
+  </section>
+
+  <!-- ══ PROJECTS ══ -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title cyan fade-up">PROJECTS</h2>
+      <p class="section-sub fade-up">Built Systems By Me🖇️</p>
+      <div class="projects-grid fade-up">
+
+        <a href="https://github.com/AniketSB458/Survival-game" target="_blank" rel="noopener" class="glass-card proj-card proj-card-link" data-color="#00d4ff">
+          <div class="proj-top-line"></div>
+          <div class="proj-category">
+            <span class="tag tag-cyan">Web Development</span>
+            <span class="proj-year">2026</span>
+          </div>
+          <div class="proj-header">
+            <span class="proj-icon">🎮</span>
+            <h3 class="proj-title">Survival Game</h3>
+            <span class="proj-github-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </span>
+          </div>
+          <p class="proj-desc">National Level WebSprint Competition project. Features full AI implementation for frontend making and immersive game mechanics.</p>
+          <div class="proj-tags">
+            <span class="proj-tech" style="color:#00d4ff">HTML</span>
+            <span class="proj-tech" style="color:#00d4ff">AI-Tools</span>
+            <span class="proj-tech" style="color:#00d4ff">JavaScript</span>
+          </div>
+          <div class="proj-view-repo">View on GitHub →</div>
+        </a>
+
+        <a href="https://github.com/AniketSB458/swaranjali-motors" target="_blank" rel="noopener" class="glass-card proj-card proj-card-link" data-color="#f97316">
+          <div class="proj-top-line"></div>
+          <div class="proj-category">
+            <span class="tag" style="background: rgba(249, 115, 22, 0.2); color: #f97316;">Design Project</span>
+            <span class="proj-year">2026</span>
+          </div>
+          <div class="proj-header">
+            <span class="proj-icon">🚗</span>
+            <h3 class="proj-title">Swaranjali Motors</h3>
+            <span class="proj-github-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </span>
+          </div>
+          <p class="proj-desc">A sponsored project developed for a Web-Design course focusing on a sleek user interface for an automotive business.</p>
+          <div class="proj-tags">
+            <span class="proj-tech" style="color:#f97316">HTML</span>
+            <span class="proj-tech" style="color:#f97316">CSS</span>
+            <span class="proj-tech" style="color:#f97316">JavaScript</span>
+          </div>
+          <div class="proj-view-repo">View on GitHub →</div>
+        </a>
+
+        <a href="https://github.com/AniketSB458/LCS" target="_blank" rel="noopener" class="glass-card proj-card proj-card-link" data-color="#eab308">
+          <div class="proj-top-line"></div>
+          <div class="proj-category">
+            <span class="tag" style="background: rgba(234, 179, 8, 0.2); color: #eab308;">Algorithm</span>
+            <span class="proj-year">2026</span>
+          </div>
+          <div class="proj-header">
+            <span class="proj-icon">⚡</span>
+            <h3 class="proj-title">LCS-Algo Visualizer</h3>
+            <span class="proj-github-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </span>
+          </div>
+          <p class="proj-desc">An interactive tool to visualize the Longest Common Subsequence algorithm, helping users understand dynamic programming concepts.</p>
+          <div class="proj-tags">
+            <span class="proj-tech" style="color:#eab308">HTML &amp; CSS</span>
+            <span class="proj-tech" style="color:#eab308">JS &amp; Algorithms</span>
+          </div>
+          <div class="proj-view-repo">View on GitHub →</div>
+        </a>
+
+        <a href="https://github.com/AniketSB458/LeftToLift" target="_blank" rel="noopener" class="glass-card proj-card proj-card-link" data-color="#8b5cf6">
+          <div class="proj-top-line"></div>
+          <div class="proj-category">
+            <span class="tag tag-purple">Decentralized App</span>
+            <span class="proj-year">2026</span>
+          </div>
+          <div class="proj-header">
+            <span class="proj-icon">🍲</span>
+            <h3 class="proj-title">LeftToLift (L2L)</h3>
+            <span class="proj-github-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </span>
+          </div>
+          <p class="proj-desc">A decentralized AI-driven ecosystem for food redistribution, connecting donors with NGOs to eliminate food waste effectively.</p>
+          <div class="proj-tags">
+            <span class="proj-tech" style="color:#8b5cf6">TypeScript</span>
+            <span class="proj-tech" style="color:#8b5cf6">Motoko</span>
+            <span class="proj-tech" style="color:#8b5cf6">React</span>
+          </div>
+          <div class="proj-view-repo">View on GitHub →</div>
+        </a>
+
+        <a href="https://github.com/AniketSB458/House-Rent" target="_blank" rel="noopener" class="glass-card proj-card proj-card-link" data-color="#10b981">
+          <div class="proj-top-line"></div>
+          <div class="proj-category">
+            <span class="tag" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">Full Stack</span>
+            <span class="proj-year">2026</span>
+          </div>
+          <div class="proj-header">
+            <span class="proj-icon">🏠</span>
+            <h3 class="proj-title">House-Rent Portal</h3>
+            <span class="proj-github-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </span>
+          </div>
+          <p class="proj-desc">A comprehensive rental marketplace built with the MERN stack. Features user authentication, property listings with image uploads, and an advanced search filter for seamless house hunting.</p>
+          <div class="proj-tags">
+            <span class="proj-tech" style="color:#10b981">Html &amp; Css</span>
+            <span class="proj-tech" style="color:#10b981">Express</span>
+            <span class="proj-tech" style="color:#10b981">React</span>
+            <span class="proj-tech" style="color:#10b981">Node.js</span>
+            <span class="proj-tech" style="color:#10b981">MongoDb Concepts</span>
+          </div>
+          <div class="proj-view-repo">View on GitHub →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EXPERIENCE ══ -->
+  <section id="experience" class="section-alt">
+    <div class="container">
+      <h2 class="section-title  purple fade-up">Experience Logs</h2>
+      <p class="section-sub fade-up">Mission_History⌛</p>
+      <div class="exp-timeline fade-up" id="exp-timeline">
+        <div class="exp-card glass-card" data-color="#8b5cf6">
+          <div class="exp-accent-line" style="background:#8b5cf6;box-shadow:0 0 10px #8b5cf6"></div>
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-role">AI Intern</h3>
+              <p class="exp-company" style="color:#8b5cf6">Acmegrade</p>
+            </div>
+            <span class="exp-period">2025</span>
+          </div>
+          <p class="exp-desc">Explored artificial intelligence and machine learning concepts in a professional context. Worked on data processing pipelines and introductory AI modeling techniques, gaining hands-on exposure to modern AI workflows.</p>
+          <div class="exp-tags-row">
+            <span class="tag tag-purple">AI</span>
+            <span class="tag tag-purple">ML</span>
+            <span class="tag tag-purple">Python</span>
+            <span class="tag tag-purple">Datasets</span>
+            <span class="tag tag-cyan">PROJECT: FACE RECOGNITION USING CIFAR-10</span>
+          </div>
+        </div>
+        <div class="exp-card glass-card" data-color="#00d4ff">
+          <div class="exp-accent-line" style="background:#00d4ff;box-shadow:0 0 10px #00d4ff"></div>
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-role">Python &amp; CSS Intern</h3>
+              <p class="exp-company" style="color:#00d4ff">Satej Infotech</p>
+            </div>
+            <span class="exp-period">2024</span>
+          </div>
+          <p class="exp-desc">Developed and maintained web interfaces and backend logic using Python. Collaborated on responsive CSS styling to build accessible, robust applications for real-world clients.</p>
+          <div class="exp-tags-row">
+            <span class="tag tag-cyan">Python</span>
+            <span class="tag tag-cyan">CSS</span>
+            <span class="tag tag-cyan">Web Dev</span>
+            <span class="tag tag-cyan">PROJECT: ENHANCED CALUCULATOR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EDUCATION ══ -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title cyan fade-up">Education Timeline</h2>
+      <p class="section-sub fade-up">Academic_Trajectory🎓</p>
+      <div class="edu-timeline fade-up">
+        <div class="edu-center-line"></div>
+
+        <div class="edu-item edu-left">
+          <div class="edu-node edu-node-cyan"></div>
+          <div class="glass-card edu-card">
+            <div class="edu-card-header">
+              <span class="edu-period text-cyan">2025 – 2028</span>
+              <span class="edu-score score-cyan">CGPA 9.61</span>
+            </div>
+            <h3 class="edu-degree">B.Tech — Computer Science Engineering</h3>
+            <p class="edu-inst">Rajarambapu Institute of Technology (RIT)</p>
+            <p class="edu-desc">Pursuing a rigorous engineering curriculum covering software development, algorithms, AI, and modern web architectures. Building a strong foundation in both theoretical and applied computer science.</p>
+            <div class="edu-status">
+              <span class="status-dot"></span> In Progress..
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-item edu-right">
+          <div class="edu-node edu-node-purple"></div>
+          <div class="glass-card edu-card edu-card-purple">
+            <div class="edu-card-header">
+              <span class="edu-period text-purple">2022 – 2025</span>
+              <span class="edu-score score-purple">90.33%</span>
+            </div>
+            <h3 class="edu-degree">Diploma — Computer Engineering</h3>
+            <p class="edu-inst">Dr. D Y Patil Institute of Technology</p>
+            <p class="edu-desc">Built a strong technical foundation in programming, networking, and system design through hands-on coursework.</p>
+            <div class="edu-status edu-status-done">
+              <span class="status-dot status-dot-done"></span> Completed ✓
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="contact" class="section-alt">
+    <div class="container">
+      <h2 class="section-title purple fade-up">Contact ME</h2>
+      <p class="section-sub fade-up">Open_Transmission_Channel👥</p>
+      <div class="contact-grid fade-up">
+        <div class="contact-info">
+          <div class="contact-item glass-card">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-val">+91 9860269423</div>
+            </div>
+          </div>
+          <div class="contact-item glass-card">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">anyabandgar458@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item glass-card">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-val">Birnal, Tal-Jath, Dist-Sangli</div>
+            </div>
+          </div>
+          <div class="contact-item glass-card thank-you">
+            <div class="contact-icon">🙏</div>
+            <div>
+              <div class="contact-label">THANK YOU❤️</div>
+              <div class="contact-val">For visiting...</div>
+            </div>
+          </div>
+
+          <!-- Social Tabs -->
+          <div class="social-tabs">
+            <a href="https://www.linkedin.com/in/aniket-bandgar-47800532a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="social-tab social-tab-linkedin">
+              <div class="social-tab-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </div>
+              <div class="social-tab-info">
+                <div class="social-tab-label">LinkedIn</div>
+                <div class="social-tab-handle">@Aniket Bandgar</div>
+              </div>
+              <div class="social-tab-arrow">→</div>
+            </a>
+
+            <a href="https://github.com/AniketSB458" target="_blank" rel="noopener" class="social-tab social-tab-github">
+              <div class="social-tab-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                </svg>
+              </div>
+              <div class="social-tab-info">
+                <div class="social-tab-label">GitHub</div>
+                <div class="social-tab-handle">@AniketSB458</div>
+              </div>
+              <div class="social-tab-arrow">→</div>
+            </a>
+
+            <a href="#" target="_blank" rel="noopener" class="social-tab social-tab-leetcode">
+              <div class="social-tab-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+                </svg>
+              </div>
+              <div class="social-tab-info">
+                <div class="social-tab-label">LeetCode</div>
+                <div class="social-tab-handle">@AniketSB458</div>
+              </div>
+              <div class="social-tab-arrow">→</div>
+            </a>
+          </div>
+
+        </div>
+
+        <form class="contact-form glass-card" id="contact-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="Your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submit-btn">Transmit Message</button>
+          <div id="form-success" class="form-success" style="display:none">✓ Transmission Sent!</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Aniket Shashikant Bandgar — Crafted in the Digital Cosmos</p>
+  </footer>
+
+  <!-- Sound toggle -->
+  <button id="sound-toggle" title="Toggle ambient sound" aria-label="Toggle ambient sound">
+    <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2" style="display:none">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M19.07 4.93a10 10 0 010 14.14" />
+      <path d="M15.54 8.46a5 5 0 010 7.07" />
+    </svg>
+    <svg id="sound-off-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="23" y1="9" x2="17" y2="15" />
+      <line x1="17" y1="9" x2="23" y2="15" />
+    </svg>
+  </button>
+
+  <!-- Loading screen -->
+  <div id="loading-screen">
+    <canvas id="loading-canvas"></canvas>
+    <div class="loading-content">
+      <div class="loading-label">Initiating Space Journey</div>
+      <h1 class="loading-name">ANIKET SHASHIKANT BANDGAR</h1>
+      <div class="loading-bar-bg">
+        <div class="loading-bar-fill" id="loading-bar"></div>
+      </div>
+      <div class="loading-pct" id="loading-pct">0% | Calibrating trajectory...</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let message = document.getElementById("message").value;
+
+      let phoneNumber = "919860269423";
+
+      let whatsappMessage = `Hello, I got a message from your portfolio:\n\nName: ${name}\nEmail: ${email}\nMessage: ${message}`;
+
+      let url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+      window.open(url, "_blank");
+
+      document.getElementById("form-success").style.display = "block";
+    });
+  </script>
+</body>
+</html>
